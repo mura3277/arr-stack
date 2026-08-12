@@ -1,0 +1,27 @@
+alias: Radarr/Sonarr Import - Root
+description: ""
+triggers:
+  - webhook_id: media_import_root
+    trigger: webhook
+conditions: []
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: |
+              {{ trigger.json.instanceName == "Radarr" }}
+        sequence:
+          - action: notify.INSERT_DEVICE_HERE
+            data:
+              title: 🎬 Media Request (Root)
+              message: >-
+                {{trigger.json.movie.title}} ({{trigger.json.movie.year}}) is
+                now ready!
+    default:
+      - action: notify.INSERT_DEVICE_HERE
+        data:
+          title: 🎬 Media Request (Root)
+          message: >-
+            {{trigger.json.series.title}} (Season
+            {{trigger.json.episodes[0].seasonNumber}}) is now ready!
+mode: single
